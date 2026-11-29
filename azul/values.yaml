@@ -2133,7 +2133,7 @@ images:
     plugin-tika: plugin-tika:20261123T0641-unstable@sha256:6b28476df4bf8e159012975c945ceaf8f1b4aae24faf135e338e38a73acacf7a
     plugin-unbox: plugin-unbox:20261123T0733-unstable@sha256:b12cb13d0b3b80a1704ee4e20435a1f20281e1aada391ce51795a1df3620e061
     plugin-virustotal: plugin-virustotal:20261127T1325-unstable@sha256:46167b0bc27664daa891dfba0a3b48d99b6308e5ae90c178f0618c350dc98418
-    stats: stats:20261123T0733-unstable@sha256:6fc5701bd342c8748f82c84cc7e99a439debad170fb37dfb6393355f331e920c
+    stats: stats:20261129T1411-unstable@sha256:19cdd28785d03c83f05611fb0d284a449af1b03c1ba2d342b58064826abd2a65
     nsrl-lookup-server: nsrl-lookup-server:20261129T1332-unstable@sha256:ab349cf14a9ed59b818214e146c46f921f85fd070cfd776d2280536c7d600f16
     plugin-suricata: plugin-suricata:20261123T0635-unstable@sha256:a54c1027f274ba8586f0c6dcc3c19380c60d21c5784924130fb6c897ef8ed410
     scaler: scaler:20261129T1324-unstable@sha256:ad8819aa98c4a07df62eb6ec4c8859f7f571447c9aba20c58771aaf5fb3e41b0
