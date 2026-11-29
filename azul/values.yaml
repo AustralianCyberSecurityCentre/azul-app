@@ -2095,7 +2095,7 @@ images:
     client: client:20261129T1355-unstable@sha256:981d8f58ea048f97af34307ac0b059df9b2d6f8c511b5dc642b7f1874abf87f4
     dispatcher: dispatcher:20261129T1428-unstable@sha256:7e18e3bbd6c23de276e65dbcfec0696d67d94ca99f1496023983d6dc63f510e5
     docs: docs:20261128T0001-unstable@sha256:d4e9f4a4f2e82d15a251725c083956f635842d93f8fd77739720c57f9132abe0
-    restapi-server: restapi-server:20261129T1500-unstable@sha256:00d26a7cd9a91dd64fe32ef17c267a9b2bc86454537e7e381b9f9c4de87c619b
+    restapi-server: restapi-server:20261129T1459-unstable@sha256:dc1df5bcdd947b4d06a04948bea644efb97b440dfb485fbc44226483b07f4cea
     webui: webui:20261129T1347-unstable@sha256:c391e9f1dc68a1c8c57966279b90ed5ea72c9236d3f530444334feb9e069f287
     plugin-alphabets: plugin-alphabets:20261129T1457-unstable@sha256:555b4b1df7cba4da793d107c0135f49d3960252ce4daee3fa99d1c76362d3ac6
     plugin-android-parser: plugin-android-parser:20261129T1404-unstable@sha256:f893d48443b7182db00ae0fe9e404ab3ca4a11fa7d0932b2150822f5b1b000d3
