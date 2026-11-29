@@ -2108,7 +2108,7 @@ images:
     plugin-dotnet-deob: plugin-dotnet-deob:20261129T1431-unstable@sha256:443c6b357bcf2c847080ba4b144fca2e9ca5e038ef866bf3308506d81d24df4b
     plugin-email: plugin-email:20261129T1431-unstable@sha256:1cb571c220ac5ba789781d3bd5bcad609146b2650c790fa6372c19d38ab526da
     plugin-entropy: plugin-entropy:20261129T1418-unstable@sha256:2d22e48b3789bb15215a9bcc344b0f5bffeddf1e4450b1831d2ca307ab114d70
-    plugin-entrypointcheck: plugin-entrypointcheck:20261129T1434-unstable@sha256:167e4da8fa6f240cdf5a4d20100e05b91f87bba93c4c1f76a807d6f011b0e7a1
+    plugin-entrypointcheck: plugin-entrypointcheck:20261129T1556-unstable@sha256:114adc35d0407b576212f9ec449c1d27f6554ddcd074e51d12d9c248102368af
     plugin-exiftool: plugin-exiftool:20261129T1437-unstable@sha256:2531dd322e838db0cbffe436e98fd18850cd5e7ee7da0519f6a3a24d27d74ec2
     plugin-export-hashes: plugin-export-hashes:20261129T1437-unstable@sha256:2cbc151cb0a72eeff593bdd308ed598e773ba7b5c4471f27e47b56c6b79214f3
     plugin-maco: plugin-maco:20261129T1441-unstable@sha256:04bea2e0c3c922cf4e6d703c6fcdd5686790ef846ce1f0892e3bc3a86d4981a9
