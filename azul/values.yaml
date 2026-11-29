@@ -2140,7 +2140,7 @@ images:
     plugin-debloat: plugin-debloat:20261129T1554-unstable@sha256:9854844fe9cdd74e9ea772d65942199404f9f753f4c2f3d857048466c5ef84d5
     plugin-yara: plugin-yara:20261129T1501-unstable@sha256:043ed3274afbac0fd60a0a94d5187d3cf9aa30fb13592f99d31552586ca68a53
     plugin-portex: plugin-portex:20261129T1452-unstable@sha256:baece03b07c26a83ab602265865e2e58bbe46a7c805d4512930b95bd2b51b27f
-    plugin-truncated: plugin-truncated:20261129T1459-unstable@sha256:0ff75a3a755f110f902124b942f0e9153e2cbd92439089fa8918db82f864d432
+    plugin-truncated: plugin-truncated:20261129T1617-unstable@sha256:1e6329250c21e51992c55c1249ae8e9d1e1329c3057218534f56fc2b406913a6
     plugin-certificates: plugin-certificates:20261129T1549-unstable@sha256:c0f865a2de4bf902a891fa238d0ff6b6eabeda97b68699a156185685e45009f4
     plugin-qrcode: plugin-qrcode:20261129T1609-unstable@sha256:53c9952525dac1ae998af9d935a8e97bbfe77da4a7e422c29d892a2947ed3886
     smart-string-filter: smart-string-filter:20261129T1546-unstable@sha256:a3476607b6c08dc41dc8fc4c1d0402f99ef6d0f87e70ab203cc4952b3053d233
