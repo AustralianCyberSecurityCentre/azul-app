@@ -2139,7 +2139,7 @@ images:
     scaler: scaler:20261129T1324-unstable@sha256:ad8819aa98c4a07df62eb6ec4c8859f7f571447c9aba20c58771aaf5fb3e41b0
     plugin-debloat: plugin-debloat:20261129T1423-unstable@sha256:8f9e05e0c69894a6b20f66f102a385611c3123b55f535623e600bfd8335c503a
     plugin-yara: plugin-yara:20261123T0630-unstable@sha256:6b245e7f8428156437e7f887aaaad13e12e07507d0f82390058e3a580fd9a038
-    plugin-portex: plugin-portex:20261123T0716-unstable@sha256:c393b7149c78167ddd4f7d3730de713b08e47dd3f8a23c3b773bb462f757284e
+    plugin-portex: plugin-portex:20261129T1452-unstable@sha256:baece03b07c26a83ab602265865e2e58bbe46a7c805d4512930b95bd2b51b27f
     plugin-truncated: plugin-truncated:20261122T1505-unstable@sha256:686174fa0ab5862413d15eb20140572b31f9cf950b182f87cd90e029c73078dc
     plugin-certificates: plugin-certificates:20261129T1419-unstable@sha256:a38ea4307d2590a36263f884acce573b78051feade03b88f3b964f59d65c1f73
     plugin-qrcode: plugin-qrcode:20261129T1451-unstable@sha256:974ca2a71de2f7adfce01183a5376684f06ed95218e8faba828cc5ed6b913a6a
