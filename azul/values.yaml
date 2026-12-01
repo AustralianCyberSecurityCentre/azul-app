@@ -1618,11 +1618,14 @@ plugins:
           # Enable historic support for reindexing
           RETROINDEXER_REQUIRE_HISTORIC: "true"
 
+          RETROINDEXER_S3_SECURE: "false"
+
           # S3 storage is the destination for .bgi files
           RETROINDEXER_STORAGE_BACKEND: "s3"
           RETROINDEXER_STORAGE_ENDPOINT: "http://azul-dev-infra-helm-seaweedfs-retrohunt-s3.infra-dev.svc.cluster.local:8333"
           RETROINDEXER_STORAGE_BUCKET: "retrohunt-indexes"
           RETROINDEXER_STORAGE_PREFIX: "retrohunt/indices"
+          
 
           # Remove local .bgi after successful Put
           RETROINDEXER_KEEP_LOCAL_INDEXES: "false"
