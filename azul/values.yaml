@@ -1618,9 +1618,9 @@ plugins:
           # Enable historic support for reindexing
           RETROINDEXER_REQUIRE_HISTORIC: "true"
 
-          # Azure Blob is the destination for .bgi files
+          # S3 storage is the destination for .bgi files
           RETROINDEXER_STORAGE_BACKEND: "s3"
-          RETROINDEXER_STORAGE_ENDPOINT: "https://saapptestshrdretrohunt01.blob.core.windows.net/"
+          RETROINDEXER_STORAGE_ENDPOINT: "http://azul-dev-infra-helm-seaweedfs-retrohunt-s3.infra-dev.svc.cluster.local:8333"
           RETROINDEXER_STORAGE_BUCKET: "retrohunt-indexes"
           RETROINDEXER_STORAGE_PREFIX: "retrohunt/indices"
 
@@ -1630,14 +1630,17 @@ plugins:
           RETROINDEXER_BGINDEX: "/usr/local/bin/bgindex"
 
         env:
-          - name: RETROINDEXER_AZURE_ACCOUNT
-            value: "saapptestshrdretrohunt01"
+        - name: RETROINDEXER_S3_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: retrohunt-s3-client
+              key: accesskey
 
-          - name: RETROINDEXER_AZURE_ACCESS_KEY
-            valueFrom:
-              secretKeyRef:
-                name: azure-retrohunt-creds
-                key: accesskey
+        - name: RETROINDEXER_S3_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: retrohunt-s3-client
+              key: secretkey
 
   # Search-only Retrohunt. Retroindexer owns ingestion and index generation.
   # Retrohunt's Python shim downloads published .bgi objects from Azure/S3.
