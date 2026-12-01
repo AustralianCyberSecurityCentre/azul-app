@@ -233,6 +233,11 @@ seaweedfs-backup: *seaweedDefaults
 # Disabled by default until environment-specific settings are configured.
 seaweedfs-retrohunt: *seaweedDefaults
 
+seaweedfs-retrohunt:
+  <<: *seaweedDefaults
+  enabled: true
+
+
 # DEPRECATED - FUTURE WILL BE REMOVED!!!
 minio:
   # DEPRECATED - FUTURE WILL BE REMOVED!!!
