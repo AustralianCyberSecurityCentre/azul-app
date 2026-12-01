@@ -1633,17 +1633,17 @@ plugins:
           RETROINDEXER_BGINDEX: "/usr/local/bin/bgindex"
 
         env:
-          RETROINDEXER_S3_ACCESS_KEY:
-            valueFrom:
-              secretKeyRef:
-                name: retrohunt-s3-client
-                key: accessKey
+        - name: RETROINDEXER_S3_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: retrohunt-s3-client
+              key: accessKey
 
-          RETROINDEXER_S3_SECRET_KEY:
-            valueFrom:
-              secretKeyRef:
-                name: retrohunt-s3-client
-                key: secretKey
+        - name: RETROINDEXER_S3_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: retrohunt-s3-client
+              key: secretKey
 
   # Search-only Retrohunt. Retroindexer owns ingestion and index generation.
   # Retrohunt's Python shim downloads published .bgi objects from Azure/S3.
