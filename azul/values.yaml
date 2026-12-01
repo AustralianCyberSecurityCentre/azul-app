@@ -1771,28 +1771,39 @@ plugins:
           # Index storage settings. For S3, replace the Azure settings with S3 credentials.
           # Index object-store backend: Azure Blob or S3.
           - name: AZUL_INDEX_BACKEND
-            value: "azure"
+            value: "s3"
           # Logical source/label prefix shared with Retroindexer.
           - name: AZUL_INDEX_PREFIX
             value: "retrohunt/indices"
           # Azure Blob storage account endpoint hosting the indexes.
-          - name: AZUL_INDEX_AZURE_ENDPOINT
-            value: "https://saapptestshrdretrohunt01.blob.core.windows.net/"
-          # Azure Blob container holding the published indexes.
-          - name: AZUL_INDEX_AZURE_CONTAINER
+          #- name: AZUL_INDEX_AZURE_ENDPOINT
+          - name: AZUL_INDEX_S3_BUCKET
             value: "retrohunt-indexes"
+          - name: AZUL_INDEX_S3_REGION
+            value: "us-east-1"
+          - name: AZUL_INDEX_S3_ENDPOINT
+            value: "http://azul-dev-infra-helm-seaweedfs-retrohunt-s3.infra-dev.svc.cluster.local:8333"
+            #value: "https://saapptestshrdretrohunt01.blob.core.windows.net/"
+          # Azure Blob container holding the published indexes.
+          #- name: AZUL_INDEX_AZURE_CONTAINER
+          #  value: "retrohunt-indexes"
           # Azure storage account name for index access.
-          - name: AZUL_INDEX_AZURE_ACCOUNT
-            value: "saapptestshrdretrohunt01"
+          #- name: AZUL_INDEX_AZURE_ACCOUNT
+          #  value: "saapptestshrdretrohunt01"
           # Maximum Azure SDK parallel requests per index transfer.
-          - name: AZUL_INDEX_AZURE_DOWNLOAD_CONCURRENCY
-            value: "4"
+          #- name: AZUL_INDEX_DOWNLOAD_CONCURRENCY
+          #  value: "4"
           # Azure storage access key provided by Kubernetes Secret.
-          - name: AZUL_INDEX_AZURE_KEY
+          - name: AZUL_INDEX_S3_ACCESS_KEY
             valueFrom:
               secretKeyRef:
-                name: azure-retrohunt-creds
-                key: accesskey
+                name: retrohunt-s3-client
+                key: accessKey
+          - name: AZUL_INDEX_S3_SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: retrohunt-s3-client
+                key: secretKey
 
   # Generic metadata extraction.
   tika:
