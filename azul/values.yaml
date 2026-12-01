@@ -1619,7 +1619,7 @@ plugins:
           RETROINDEXER_REQUIRE_HISTORIC: "true"
 
           # Azure Blob is the destination for .bgi files
-          RETROINDEXER_STORAGE_BACKEND: "azure"
+          RETROINDEXER_STORAGE_BACKEND: "s3"
           RETROINDEXER_STORAGE_ENDPOINT: "https://saapptestshrdretrohunt01.blob.core.windows.net/"
           RETROINDEXER_STORAGE_BUCKET: "retrohunt-indexes"
           RETROINDEXER_STORAGE_PREFIX: "retrohunt/indices"
