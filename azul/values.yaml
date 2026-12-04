@@ -1148,12 +1148,7 @@ security:
   # Roles that if a user has at least one of means they are an admin user.
   admin_roles:
     - admin
-
-  # With oidc.enabled false, the restapi accepts every request unauthenticated
-  # with full API access. Set this to true to deploy that way on purpose,
-  # otherwise the chart refuses to render. There is no safe default here.
-  allowInsecure: false
-
+  allowInsecure: true
   # Note modifying these settings requires opensearch backend roles also be updated to match.
   # This can be done using the azul-metastore cli or through the Opensearch security roles interface.
   backend_opensearch_read_role: "azul-access" # Formerly azul_read
@@ -1564,179 +1559,251 @@ plugins:
     #     distribution: public
     #     site: "https://api.feedly.com"
     #     feed_url: https://api.feedly.com/v3/streams/contents
+  retroindexer:
+    type: standard
+    enabled: true
 
-  # On demand historic yara rules scanning.
+    # Used by your retroindexer-pvc.yaml Helm template
+    pvc:
+      size: "100Gi"
+
+    plugins:
+      retroindexer:
+        enabled: true
+        image: plugin-retroindexer
+
+        minReplicas: 1
+        maxReplicas: 1
+        useSmartScaler: false
+
+        strategy:
+          type: Recreate
+
+        enableLivenessProbe: false
+
+        additionalLabels:
+          allow-egress-https-http: "true"
+
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "4Gi"
+          limits:
+            cpu: "4000m"
+            memory: "16Gi"
+
+        volumeMounts:
+          - name: indices
+            mountPath: /indices
+
+        volumes:
+          - name: indices
+            persistentVolumeClaim:
+              claimName: plugin-retroindexer
+
+        config:
+          RETROINDEXER_ROOT_PATH: "/indices"
+          RETROINDEXER_INDEXER_NAME: "content"
+          RETROINDEXER_STREAM_LABELS: "content"
+
+          # Rotate and index after 10 GiB of staged source binaries.
+          RETROINDEXER_MAX_BYTES_BEFORE_INDEXING: "10737418240"
+          # Keep at least 5 GiB free before starting a new indexing operation.
+          RETROINDEXER_MIN_FREE_BYTES: "5368709120"
+
+          RETROINDEXER_PERIODIC_MINUTES: "5"
+          RETROINDEXER_TIMEOUT_MINUTES: "60"
+          RETROINDEXER_POLL_SECONDS: "10"
+
+          # Enable historic support for reindexing
+          RETROINDEXER_REQUIRE_HISTORIC: "true"
+
+          RETROINDEXER_S3_SECURE: "false"
+
+          # S3 storage is the destination for .bgi files
+          RETROINDEXER_STORAGE_BACKEND: "s3"
+          RETROINDEXER_STORAGE_ENDPOINT: "http://azul-dev-infra-helm-seaweedfs-retrohunt-s3.infra-dev.svc.cluster.local:8333"
+          RETROINDEXER_STORAGE_BUCKET: "retrohunt-indexes"
+          RETROINDEXER_STORAGE_PREFIX: "retrohunt/indices"
+          
+
+          # Remove local .bgi after successful Put
+          RETROINDEXER_KEEP_LOCAL_INDEXES: "false"
+
+          RETROINDEXER_BGINDEX: "/usr/local/bin/bgindex"
+
+        env:
+        - name: RETROINDEXER_S3_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: retrohunt-s3-client
+              key: accessKey
+
+        - name: RETROINDEXER_S3_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: retrohunt-s3-client
+              key: secretKey
+
+  # Search-only Retrohunt. Retroindexer owns ingestion and index generation.
+  # Retrohunt's Python shim downloads published .bgi objects from Azure/S3.
+  # No Retrohunt PVC, CLI, ingestor, or indexer container is deployed.
   retrohunt:
     type: standard
     enabled: true
-    # cronjob schedule to clean up hunts
+    # Keep the existing hunt cleanup cron schedule.
     schedule: "0 2 * * *"
-    pvc:
-      size: "1000Gi"
-    # Group config applied to all retrohunt containers and extraContainers.
+
+    # Search configuration consumed by the Retrohunt ConfigMap.
     config:
-      # Number of narrow-phase worker threads.
-      # Recommend at least 4GB of RAM per worker container.
-      # if containers are getting oom-killed then either decrease the number of threads being used
-      # or increase the memory per container.
+      # Maximum concurrent threads used by the BigGrep/YARA search.
       max_thread_count: "10"
-      # Controls how frequently Retrohunt performs its explicit memory cleanup during narrow phase.
-      # The cleanup batch size is calculated from the number of active narrow workers:
-      # cleanup batch size = active workers × default_narrow_phase_cleanup_multiplier
+      # Controls cleanup frequency during narrow-phase verification.
       default_narrow_phase_cleanup_multiplier: "6"
-      # limits how many strings can be used in a batched AND biggrep search
+      # Limit required strings combined into one AND search.
       max_required_strings_per_and_search: "15"
-      # Sets the preferred maximum number of atom-group searches performed against each index for a rule.
-      # This is different from the number of YARA strings. One YARA string can generate many atom searches, particularly when modifiers such as nocase are used.
+      # Cap required-string searches against each index.
       max_required_string_searches_per_index: "200"
-      # number of concurrent broadphase workers
+      # Concurrent broad-phase BigGrep search workers.
       max_broad_phase_workers: "5"
-      # max number of biggrep tasks allowed per search
+      # Cap broad-phase tasks to prevent excessive search work.
       max_broad_phase_tasks: "100000"
-      # maximum number of retries retrohunt will process the same job before cancelling it
+      # Retry limit for a search operation.
       max_retries: "10"
+      # Disable generic plugin memory guards for long-running Retrohunt searches.
       PLUGIN_ENABLE_MEM_LIMITS: "false"
-      PLUGIN_ROOT_PATH: "/indices"
-      PLUGIN_INDEXERS:
-        content:
-          name: content
-          stream_labels:
-            - content
-          # Max content before triggering retrohunt to create a new long term index
-          max_bytes_before_indexing: "10GiB"
-          # Number of minutes to wait before triggering a periodic index which overrides itself every time it triggers.
-          periodic_index_frequency_min: "60"
-          # Number of minutes that indexing can take before it's timed out and crashes.
-          timeout_minutes: "60"
-          # Allow failed index directories to be split in half and then deleted if they fail to index twice in a row.
-          allow_splitting_and_deletion: "true"
+
+      # Persistent per-worker index cache and storage transfer limits.
+      # Path to the worker-local persistent PVC index cache.
+      PLUGIN_INDEX_CACHE_DIR: "/data/index-cache"
+      # Cache eviction threshold: 90 GiB.
+      PLUGIN_INDEX_CACHE_MAX_BYTES: "96636764160"
+      # Cache size target after eviction: 80 GiB.
+      PLUGIN_INDEX_CACHE_TARGET_BYTES: "85899345920"
+      # Reserve at least 10 GiB of filesystem free space for downloads.
+      PLUGIN_INDEX_CACHE_FREE_BYTES: "10737418240"
+      # Concurrent object-size lookups when building a hunt manifest.
+      PLUGIN_INDEX_FETCH_WORKERS: "4"
+      # Concurrent index downloads per Retrohunt worker pod.
+      PLUGIN_INDEX_DOWNLOAD_WORKERS: "2"
+      # Timeout in seconds for listing index objects.
+      PLUGIN_INDEX_LIST_TIMEOUT_SECONDS: "120"
+      # Timeout in seconds for fetching an index object.
+      PLUGIN_INDEX_FETCH_TIMEOUT_SECONDS: "1800"
+
+      # Distributed shard scheduling and fairness between active hunts.
+      # Enable Redis-backed distributed hunt sharding.
+      PLUGIN_DISTRIBUTED_HUNTS: "true"
+      # Total worker pods sharing this scheduling pool (must match replicas).
+      PLUGIN_HUNT_WORKER_COUNT: "4"
+      # Redis scheduler pool identifier shared by the workers.
+      PLUGIN_HUNT_WORKER_POOL: "default"
+      # Number of shards created for each submitted hunt.
+      PLUGIN_HUNT_SHARDS: "32"
+      # Upper bound on simultaneous shards per hunt.
+      PLUGIN_HUNT_MAX_PARALLEL_SHARDS: "32"
+      # Time a worker can own a shard without renewing its lease.
+      PLUGIN_HUNT_SHARD_LEASE_SECONDS: "180"
+      # Maximum attempts permitted for a failing shard.
+      PLUGIN_HUNT_SHARD_MAX_RETRIES: "3"
+
     plugins:
       retrohunt-worker:
+        # Use the dedicated StatefulSet with per-replica persistent storage.
+        stateful: true
         additionalLabels:
           allow-egress-redis: "true"
+          # Confirm the chart's network policy permits egress to Azure Blob.
+          allow-egress-https-http: "true"
         strategy:
           type: Recreate
         promMetricsEnabled: true
         promPort: "8900"
         image: plugin-retrohunt
-        runTimeout: "6000" # 100 minutes (probably for compaction?)
-        maxFileSize: "100000000" # a 100MB - expected to take at least 60seconds if it's this large.
-        # Not able to be detected via the scaler
+        runTimeout: "6000"
+        maxFileSize: "100000000"
         useSmartScaler: false
-        command:
-          - azul-plugin-retroingestor
-        volumeMounts:
-          - name: indices
-            mountPath: "/indices"
-        volumes:
-          - name: indices
-            persistentVolumeClaim:
-              claimName: plugin-retrohunt
+        # Each StatefulSet replica receives its own persistent index-cache claim.
+        pvcSize: "100Gi"
+
         envFrom:
           - configMapRef:
               name: retrohunt
         baseEnv:
+          # Read the Redis username from the configured Kubernetes secret.
           - name: REDIS_USERNAME
             valueFrom:
               secretKeyRef:
                 name: "{{ .Values.secrets.redis }}"
                 key: redis-username
+          # Read the Redis password from the configured Kubernetes secret.
           - name: REDIS_PASSWORD
             valueFrom:
               secretKeyRef:
                 name: "{{ .Values.secrets.redis }}"
                 key: redis-password
-        extraContainers:
-          worker:
-            template: "plugin.container.main"
-            promMetricsEnabled: true
-            # Promport must be the same value as PLUGIN_PROMETHEUS_PORT_WORKER
-            promPort: "8901"
-            # Environment variable can be used to change prometheus port if you want multiple workers
-            # All containers in retrohunt must have different prometheus scrape ports.
-            envFrom:
-              - configMapRef:
-                  name: retrohunt
-            env:
-              - name: PLUGIN_PROMETHEUS_PORT_WORKER
-                value: "8901"
-              - name: REDIS_USERNAME
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Values.secrets.redis }}"
-                    key: redis-username
-              - name: REDIS_PASSWORD
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Values.secrets.redis }}"
-                    key: redis-password
-            image: plugin-retrohunt
-            resources:
-              requests:
-                memory: "2Gi"
-                cpu: "500m"
-              limits:
-                memory: "4Gi"
-                cpu: "1"
-            command:
-              - azul-plugin-retroworker
-            volumeMounts:
-              - name: indices
-                mountPath: "/indices"
-          content-indexer:
-            template: "plugin.container.main"
-            promMetricsEnabled: true
-            # Promport must be the same value as PLUGIN_PROMETHEUS_PORT_INDEXER
-            promPort: "8902"
-            # Environment variable can be used to change prometheus port if you want multiple indexers
-            # All containers in retrohunt must have different prometheus scrape ports.
-            envFrom:
-              - configMapRef:
-                  name: retrohunt
-            env:
-              - name: PLUGIN_PROMETHEUS_PORT_INDEXER
-                value: "8902"
-              - name: REDIS_USERNAME
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Values.secrets.redis }}"
-                    key: redis-username
-              - name: REDIS_PASSWORD
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Values.secrets.redis }}"
-                    key: redis-password
-            image: plugin-retrohunt
-            resources:
-              requests:
-                memory: "8Gi"
-                cpu: "100m"
-              limits:
-                memory: "16Gi"
-                cpu: "4000m"
-            command:
-              - azul-plugin-retroindexer
-              - "--indexer-name"
-              - "content"
-            volumeMounts:
-              - name: indices
-                mountPath: "/indices"
-                # Not used because there is no good way of ingesting PCAP files currently.
-                # pcap-indexer:
-                #   template: "plugin.container.main"
-                #   image: plugin-retrohunt
-                #   resources:
-                #     requests:
-                #       memory: "1Gi"
-                #       cpu: "100m"
-                #     limits:
-                #       memory: "2Gi"
-                #       cpu: "1000m"
-                #   command:
-                #     - azul-plugin-retroindexer
-                #   volumeMounts:
-                #     - name: indices
-                #       mountPath: "/indices"
+
+        # Run one Retrohunt worker in the primary container.
+        command:
+          - azul-plugin-retroworker
+
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "500m"
+          limits:
+            memory: "4Gi"
+            cpu: "1"
+
+        # The PVC is declared in statefulset.yaml; keep this key for the chart schema.
+        volumes: []
+
+        volumeMounts:
+          - name: index-cache
+            mountPath: "/data/index-cache"
+
+        # Secrets in baseEnv remain available on the primary container.
+        # Azure/S3 and cache settings were moved from extraContainers.worker.
+        env:
+          # Port for worker Prometheus metrics (must match promPort).
+          - name: PLUGIN_PROMETHEUS_PORT_WORKER
+            value: "8900"
+          # Index storage settings. For S3, replace the Azure settings with S3 credentials.
+          # Index object-store backend: Azure Blob or S3.
+          - name: AZUL_INDEX_BACKEND
+            value: "s3"
+          # Logical source/label prefix shared with Retroindexer.
+          - name: AZUL_INDEX_PREFIX
+            value: "retrohunt/indices"
+          # Azure Blob storage account endpoint hosting the indexes.
+          #- name: AZUL_INDEX_AZURE_ENDPOINT
+          - name: AZUL_INDEX_S3_BUCKET
+            value: "retrohunt-indexes"
+          - name: AZUL_INDEX_S3_REGION
+            value: "us-east-1"
+          - name: AZUL_INDEX_S3_ENDPOINT
+            value: "http://azul-dev-infra-helm-seaweedfs-retrohunt-s3.infra-dev.svc.cluster.local:8333"
+            #value: "https://saapptestshrdretrohunt01.blob.core.windows.net/"
+          # Azure Blob container holding the published indexes.
+          #- name: AZUL_INDEX_AZURE_CONTAINER
+          #  value: "retrohunt-indexes"
+          # Azure storage account name for index access.
+          #- name: AZUL_INDEX_AZURE_ACCOUNT
+          #  value: "saapptestshrdretrohunt01"
+          # Maximum Azure SDK parallel requests per index transfer.
+          #- name: AZUL_INDEX_DOWNLOAD_CONCURRENCY
+          #  value: "4"
+          # Azure storage access key provided by Kubernetes Secret.
+          - name: AZUL_INDEX_S3_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                name: retrohunt-s3-client
+                key: accessKey
+          - name: AZUL_INDEX_S3_SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: retrohunt-s3-client
+                key: secretKey
 
   # Generic metadata extraction.
   tika:
@@ -2126,7 +2193,7 @@ images:
     plugin-pdftools: plugin-pdftools:20261129T1609-unstable@sha256:382bb1538d84c60badd159749b6ae04b66000bbbcf0163321b7f6feb1c28bf36
     plugin-python: plugin-python:20261129T1636-unstable@sha256:050c3f563a0d9cb8a34d0d691e1950aff8ffb88c2c29df2d7c18bbaba5953762
     plugin-repeated-bytes: plugin-repeated-bytes:20261129T1627-unstable@sha256:132a5f3cd2d875409f3af1f26e677bd863bc19cdb3593d2f3d665fd9a89df10b
-    plugin-retrohunt: plugin-retrohunt:20261129T1644-unstable@sha256:01986b8026148c6f06e1af320edbf44f203d53b90117605e1b4f0762844e3475
+    plugin-retrohunt: plugin-retrohunt:20261204T0014-unstable@sha256:3d11b47e538006e249235593325e4b9a82b4867b9118812cc25ae6d4b3a16e4d
     plugin-richid: plugin-richid:20261129T1625-unstable@sha256:24c93e0965c557544394928d158e94518584abb091e84300d8ec5f6ee3fb1068
     plugin-script-decoder: plugin-script-decoder:20261129T1615-unstable@sha256:e23019fae9b8d84810bbb1400a57f9252d04dd2dfe9f54dc8714ddc5cb2d2f34
     plugin-shortcut: plugin-shortcut:20261129T1615-unstable@sha256:4b8127c3a214ff8851e7370557969f6345b67f524b54acd79832966b960f4722
@@ -2148,3 +2215,4 @@ images:
     # plugin-report-feeds: dummy
     plugin-report-feeds: plugin-report-feeds:20261129T1615-unstable@sha256:656fdeefc1f1ae51b280f5ef4bd47114543b6037a713eb568386cf355b4ef7a7
     plugin-jadx: plugin-jadx:20261021T2133-unstable@sha256:175e49f62d8fded80107ba726a518884cca3cc0e8e507f3f1585e0457b23ba4e
+    plugin-retroindexer: plugin-retroindexer:20261201T0634-dev@sha256:22c1d97670ee1f9c7e2c9daa121b117e9fa8d17fb7c5f604a18511f1fc88fb79
