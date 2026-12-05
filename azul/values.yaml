@@ -2096,7 +2096,7 @@ images:
     dispatcher: dispatcher:20261204T1435-unstable@sha256:d3aeb8fa5485340ff3723edb07888f2880d9ac92c6e719f320cea45c4686de96
     docs: docs:20261205T0001-unstable@sha256:f7b6dea7ddd0fc75a7073083c4a568ee8d16134ee364e1d1a6b4a1815208ae12
     restapi-server: restapi-server:20261130T0504-unstable@sha256:9faa29fed5dd1103b0b241a5b69ccc59e1ce43ea0d3f19e7ac8ace46586ebbac
-    webui: webui:20261204T1329-unstable@sha256:d30bf0290628b8b02d5e4d61bb71b0e8c8601c1c4177dc038db2995891c0743c
+    webui: webui:20261205T1317-unstable@sha256:40f0c64d1a4210f15e25dedfa6d64385adb00a49d6853f599bec6c018a38fcc3
     plugin-alphabets: plugin-alphabets:20261129T1616-unstable@sha256:7cc116902ae7154482cc63c874d09fa40ab206ab103e06fe5cbcc54f574f55ae
     plugin-android-parser: plugin-android-parser:20261129T1546-unstable@sha256:065036eb573fa28298bde6c3111f9ff56c0406767be936290ffe9a82e2776760
     plugin-assemblyline: plugin-assemblyline:20261129T1548-unstable@sha256:74cd9fea78d353c425e402f8c340fcfadd093f86456dc1e6c0de63247e3d50e7
