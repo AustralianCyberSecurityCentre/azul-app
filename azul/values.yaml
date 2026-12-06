@@ -2102,7 +2102,7 @@ images:
     plugin-assemblyline: plugin-assemblyline:20261206T1514-unstable@sha256:3dafc01af06b92bec78e284bd1a1f4bc09001edc61d9188781d0088ef1a8070e
     plugin-build-time-strings: plugin-build-time-strings:20261206T1428-unstable@sha256:3b971b010a0f6e369f65a95064bba187aec7dec961e0becbffdc3c1074a943f2
     plugin-mandiant-capa: plugin-mandiant-capa:20261206T1459-unstable@sha256:d3de9b996b1de1da283d319db0d91c99604734743f5472e804fa50d0349be255
-    plugin-cape: plugin-cape:20261206T1433-unstable@sha256:6cbd1455383850d2debfed79a504d16fa2a85d466630c4b2d81b487989f766fc
+    plugin-cape: plugin-cape:20261206T1515-unstable@sha256:bb79ec8181568a0c6c090f61ffa3e3cb1ec9dd91d3440447fa787b2046b58eba
     plugin-de4dot: plugin-de4dot:20261206T1435-unstable@sha256:3367c350cd626c9bc8e8635de6c0b676218c441187dbb704b9be9ad8867b95bc
     plugin-dotnet-decompiler: plugin-dotnet-decompiler:20261206T1440-unstable@sha256:b92ba1f44d07c428969c8b8c0375aa9a5c0899bd91b5a43e8478edbb437c7ee2
     plugin-dotnet-deob: plugin-dotnet-deob:20261206T1445-unstable@sha256:20e2da57499e6f9217de058f6f66833ace32c70a0cb8791098cf1529bc61a799
