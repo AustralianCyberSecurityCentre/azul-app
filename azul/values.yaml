@@ -2120,7 +2120,7 @@ images:
     plugin-lief: plugin-lief:20261206T1450-unstable@sha256:eb64ff15ab630b6beccd508dba7103676b2b31f6b8caed4a86f58166b7d2605c
     plugin-lookback: plugin-lookback:20261206T1455-unstable@sha256:f31c0c9bf48a6986324d5f03cea13367bfc24a8da3cad831205ff37e911f6d7e
     plugin-malcarve: plugin-malcarve:20261206T1452-unstable@sha256:d772d2bed21fb1ec0da5252f332cf1ad5c9c8a628b002181ae799d011ed7b734
-    plugin-netinfo: plugin-netinfo:20261129T1612-unstable@sha256:340b638cc88a7922d621845b3d8469b1110932807365f292d8221c89e25f05c4
+    plugin-netinfo: plugin-netinfo:20261206T1457-unstable@sha256:37993cb8e686f0e2441d55b2d646441e04c3b704a42339a070de51dff8673ee3
     plugin-nsrl: plugin-nsrl:20261206T1436-unstable@sha256:8ab04f8d997e62132bbc6a0a90987b24062c6d18319cce5520c794a55ebb4709
     plugin-office: plugin-office:20261129T1629-unstable@sha256:7c18762f4cedd8a56b5262a34801172146d3e248ba8869b875bc7e330a35148d
     plugin-pdftools: plugin-pdftools:20261129T1609-unstable@sha256:382bb1538d84c60badd159749b6ae04b66000bbbcf0163321b7f6feb1c28bf36
