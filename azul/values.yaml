@@ -2098,7 +2098,7 @@ images:
     restapi-server: restapi-server:20261206T1336-unstable@sha256:d0e8e802b2f05c7f25318fa7b920b02cdc5d75086422a1afa3e37e109ab96b53
     webui: webui:20261206T1354-unstable@sha256:676bf39d536c8b688deaa5cd15dfb8550981c8bcd73405e71df0bb5d168a72dc
     plugin-alphabets: plugin-alphabets:20261206T1417-unstable@sha256:e94bb34ffd0f4bd334d12cc704bfec6a1375f8e13423bee83a1cc2499f2ee4a9
-    plugin-android-parser: plugin-android-parser:20261129T1546-unstable@sha256:065036eb573fa28298bde6c3111f9ff56c0406767be936290ffe9a82e2776760
+    plugin-android-parser: plugin-android-parser:20261206T1417-unstable@sha256:072cadfd4dee911353a3841915a7b09eda8aaebcc713127c9a3e85d78adaec9f
     plugin-assemblyline: plugin-assemblyline:20261129T1548-unstable@sha256:74cd9fea78d353c425e402f8c340fcfadd093f86456dc1e6c0de63247e3d50e7
     plugin-build-time-strings: plugin-build-time-strings:20261129T1543-unstable@sha256:fcffe4bca5c764af85d35a93e6486d6e53e217c04e2d81a69df67f664505b5b0
     plugin-mandiant-capa: plugin-mandiant-capa:20261129T1615-unstable@sha256:883022b3dbbc27f98970789ef2edcbf9be74f8349716b0c58d038df7a34de9c7
