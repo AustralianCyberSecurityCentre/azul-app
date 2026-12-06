@@ -2105,7 +2105,7 @@ images:
     plugin-cape: plugin-cape:20261206T1433-unstable@sha256:6cbd1455383850d2debfed79a504d16fa2a85d466630c4b2d81b487989f766fc
     plugin-de4dot: plugin-de4dot:20261206T1435-unstable@sha256:3367c350cd626c9bc8e8635de6c0b676218c441187dbb704b9be9ad8867b95bc
     plugin-dotnet-decompiler: plugin-dotnet-decompiler:20261206T1440-unstable@sha256:b92ba1f44d07c428969c8b8c0375aa9a5c0899bd91b5a43e8478edbb437c7ee2
-    plugin-dotnet-deob: plugin-dotnet-deob:20261129T1558-unstable@sha256:77fa79d266f7c964bd1d009f4170d445cd12486b25d4c94c89d8161572e00353
+    plugin-dotnet-deob: plugin-dotnet-deob:20261206T1445-unstable@sha256:20e2da57499e6f9217de058f6f66833ace32c70a0cb8791098cf1529bc61a799
     plugin-email: plugin-email:20261206T1442-unstable@sha256:bff6658865da88a040f099e593b0385a4a464b8a15b031ad023763ba729889dd
     plugin-entropy: plugin-entropy:20261206T1425-unstable@sha256:45360fd5f22de88d1d944d0c4284bfb1807c1d46f3b5703818c065e8de9b1597
     plugin-entrypointcheck: plugin-entrypointcheck:20261206T1444-unstable@sha256:0e679e65458de98caa0b9a966797aa6142ae99fc24377093bdfd965b6330d0ea
