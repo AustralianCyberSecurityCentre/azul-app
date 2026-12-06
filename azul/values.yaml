@@ -2114,7 +2114,7 @@ images:
     plugin-maco: plugin-maco:20261129T1609-unstable@sha256:4fd2a1d03c89a18d93dc3b205fe9a95b08d2d0f3b07ac451a85ca07437130b67
     plugin-floss: plugin-floss:20261129T1612-unstable@sha256:c426b7d1d536ec20a082823be4f3f6330dfc41b571eb69b61cdabdd3adf0c26b
     plugin-goinfo: plugin-goinfo:20261206T1436-unstable@sha256:03d2f9438bddeeb203df63e13831ad57f3da8fe1d9622e6577378c0c52450c4c
-    plugin-image-convert: plugin-image-convert:20261129T1603-unstable@sha256:56dd77028b56c793a5dabba4887d73b7cf0d8800242b988c9325f6d70250c13d
+    plugin-image-convert: plugin-image-convert:20261206T1448-unstable@sha256:b000a013530be4f41d3f4dd99ea7cfa97d3389a14336a9788a74ff461314238c
     plugin-index-coincidence: plugin-index-coincidence:20261206T1448-unstable@sha256:2a9145bb875c14f80b54b17d6292f2abde8ce1fd307f17fce0e2be122fbc5007
     plugin-js-deobf: plugin-js-deobf:20261129T1613-unstable@sha256:54787c89347c3a9dc4ca3667a097a2d5bd69c49a2949f0c7d8586f8b1e2624fc
     plugin-lief: plugin-lief:20261204T0008-unstable@sha256:a8e6a57d64932c5857de977da4a1c081a5ec6da9580951fc41d8b38f5b187f24
