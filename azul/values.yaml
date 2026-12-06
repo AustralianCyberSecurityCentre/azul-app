@@ -2142,7 +2142,7 @@ images:
     plugin-portex: plugin-portex:20261129T1630-unstable@sha256:a1bcb4be7b8193018be09582b9203ba0234fc9a1193911838a18624f108851b4
     plugin-truncated: plugin-truncated:20261129T1617-unstable@sha256:1e6329250c21e51992c55c1249ae8e9d1e1329c3057218534f56fc2b406913a6
     plugin-certificates: plugin-certificates:20261206T1435-unstable@sha256:2fb4d774561715353ce0df38f3255784e2ff12cdbd10b3a8a641e330106d50e6
-    plugin-qrcode: plugin-qrcode:20261129T1609-unstable@sha256:53c9952525dac1ae998af9d935a8e97bbfe77da4a7e422c29d892a2947ed3886
+    plugin-qrcode: plugin-qrcode:20261206T1458-unstable@sha256:286f9c63a5df220b2e408bf604e1ac523c258128816ec794160afb9b5ac00f9b
     smart-string-filter: smart-string-filter:20261206T1352-unstable@sha256:7ec506140032490b20361fe909d5246c06839ec19632b6c9b32ca9912ca3aed2
     plugin-ghidra: plugin-ghidra:20261129T1621-unstable@sha256:8f0c4d2609beab88678a5d51e1fba8c76d61687f16a00871495919d07864a58d
     # plugin-report-feeds: dummy
