@@ -2121,7 +2121,7 @@ images:
     plugin-lookback: plugin-lookback:20261129T1440-unstable@sha256:ccd03e6410cfa1c9c049d556d2e8ea29e4fae07c155de7b02ac9e882947f46d6
     plugin-malcarve: plugin-malcarve:20261206T1346-unstable@sha256:34c0cda30ea456e9e0f09e30887a0f5ae755d8661f8c5bb59c82842430912e13
     plugin-netinfo: plugin-netinfo:20261129T1612-unstable@sha256:340b638cc88a7922d621845b3d8469b1110932807365f292d8221c89e25f05c4
-    plugin-nsrl: plugin-nsrl:20261129T1611-unstable@sha256:b83a48c132d66cf1613e3420491550ccf8616d37546bf6315db6211b169100bc
+    plugin-nsrl: plugin-nsrl:20261206T1424-unstable@sha256:8d40193be48c06be04b51a2b051e03f47e9616e94974c2c9c5648e55c8eb720d
     plugin-office: plugin-office:20261129T1629-unstable@sha256:7c18762f4cedd8a56b5262a34801172146d3e248ba8869b875bc7e330a35148d
     plugin-pdftools: plugin-pdftools:20261129T1609-unstable@sha256:382bb1538d84c60badd159749b6ae04b66000bbbcf0163321b7f6feb1c28bf36
     plugin-python: plugin-python:20261129T1636-unstable@sha256:050c3f563a0d9cb8a34d0d691e1950aff8ffb88c2c29df2d7c18bbaba5953762
