@@ -2022,6 +2022,10 @@ plugins:
       repeated-bytes:
         tmp: "1Gi"
       richid: {}
+      rust-binary-analysis:
+        image: plugin-rust-binary-analysis
+        command:
+          - "azul-plugin-rust-binary-analysis"
       script-decoder:
         tmp: "1Gi"
       shortcut:
@@ -2058,7 +2062,7 @@ images:
     dispatcher: dispatcher:13.0.0@sha256:eb718d6fc662fb73a00f534b1eab34474eb4138c3a782a5123305afc298f719c
     docs: docs:13.0.0@sha256:b221a3d6a99e3bf62c76f0465b57aa41419f9325f818f7351e3451eadb895338
     restapi-server: restapi-server:13.0.0@sha256:8eedc9915f5360ef10a0e41e3e4a2c1635d434f306a214eac2568e8a67d4a416
-    webui: webui:13.0.0@sha256:e2e7781605fde513aaf12e9dfde543a0930bc11a27faf68f3d6d284bc20fd752
+    webui: webui:20261207T0008-unstable@sha256:2dce39c8da2637a07a989ddb41d7dc8b2bb6eebf28f7afaf55c78111f2f012f1
     plugin-alphabets: plugin-alphabets:13.0.0@sha256:704c2bae21784b83ce90bceed7309fc35469c2f946444aba53c7243475e6014e
     plugin-android-parser: plugin-android-parser:13.0.0@sha256:a923c931c150f7386e901e9aa9ffdb69fc0cddd76854f50662f7c50aa8c22780
     plugin-assemblyline: plugin-assemblyline:13.0.0@sha256:0985a610bd147838615c2579f264ed91882d734818d0bf136baf29bbce489a9e
@@ -2100,13 +2104,13 @@ images:
     plugin-suricata: plugin-suricata:13.0.0@sha256:3001667ae11cdb30021e9d6c7164622984d0ad36f30b8d32aec698584006995d
     scaler: scaler:13.0.0@sha256:b0dfb2b523f1930e4f574ac4957250c90f54306ac543fa025597f925127eff0c
     plugin-debloat: plugin-debloat:13.0.0@sha256:b8ec91f74e50df272d3f521307e58f3d354e6c01bb52a62907dc428ba344a193
-    plugin-yara: plugin-yara:13.0.0@sha256:1e14924dc04117d086fd29e0c827e48767c7b59eeaef2a449195ec4029358239
+    plugin-yara: plugin-yara:20261206T1508-unstable@sha256:84e484c9731c2b33ab3846252948b7fc0d0305c9401b7e26bd2afdc625860816
     plugin-portex: plugin-portex:13.0.0@sha256:02f3461551b0673f27529fea6281db0ad125f55be8fbf49ce884cf35253396bf
     plugin-truncated: plugin-truncated:13.0.0@sha256:10470a1bca98aec02a265c477a983ef65dc2271dd8ed3d71e7b8dabef3529b47
     plugin-certificates: plugin-certificates:13.0.0@sha256:97ef9d61b4643d92abd2453189b96d23991b3c241a001039254b31a530cd6af0
     plugin-qrcode: plugin-qrcode:13.0.0@sha256:6dcf5bd83784f5190053dd9d654311cfb7f9a745fffb62f09a789370609fdc50
     smart-string-filter: smart-string-filter:13.0.0@sha256:c7157f8f842206e678e370e7fc17e7d1265e4ee429e03f4a21393af54d87eab8
     plugin-ghidra: plugin-ghidra:13.0.0@sha256:0d4e83e723d18d9eb896dfa1e214c3bf8fa5fed3e2e944c1bfa9d51affd7cd2b
-    # plugin-report-feeds: dummy
+    plugin-rust-binary-analysis: plugin-rust-binary-analysis:20261202T0203-dev@sha256:e9dac1e530260237f585352c0cf5111dfa9f7ec5b0fa6c795832b1d55d8d7a62
     plugin-report-feeds: plugin-report-feeds:13.0.0@sha256:6e8d37176bed031d335d0f899470adc244b4b977e98a3ec7b37ba0fc0e3a5be1
     plugin-jadx: plugin-jadx:13.0.0@sha256:175e49f62d8fded80107ba726a518884cca3cc0e8e507f3f1585e0457b23ba4e
