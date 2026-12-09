@@ -34,10 +34,6 @@ sources:
     description: Files submitted during testing of Azul
     # controls if the recovery module will exclude this source (default false)
     exclude_from_backup: true
-    # settings for OpenSearch indices
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 3
     # Font Awesome icon name to display in web interface.
     icon_class: trash-alt
     # Descriptive fields to group entries in this source.
