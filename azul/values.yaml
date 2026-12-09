@@ -973,16 +973,16 @@ migration:
 metastore:
   # after updating these settings you need to re-index or wait for the old index to age off to take affect.
   status_index:
-    number_of_shards: 3
-    number_of_replicas: 2
+    number_of_shards: 1
+    number_of_replicas: 1
   # after updating these settings you will need to re-index for it to take affect.
   plugin_index:
-    number_of_shards: 3
-    number_of_replicas: 2
+    number_of_shards: 2
+    number_of_replicas: 4
   # after updating these settings you will need to re-index for it to take affect.
   binary_index:
-    number_of_shards: 3
-    number_of_replicas: 2
+    number_of_shards: 4
+    number_of_replicas: 3
   # Service for metastore to hit dispatcher instances
   # Should not need to be changed
   env: {}
