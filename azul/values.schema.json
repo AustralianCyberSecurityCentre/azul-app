@@ -1334,7 +1334,6 @@
           "exclude_from_backup": {
             "type": "boolean"
           },
-          "elastic": { "$ref": "#/definitions/opensearchConfig" },
           "icon_class": {
             "type": "string"
           },
@@ -1389,7 +1388,6 @@
         },
         "required": [
           "description",
-          "elastic",
           "icon_class",
           "partition_unit",
           "references"

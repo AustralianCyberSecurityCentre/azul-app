@@ -166,6 +166,11 @@ metastore:
     number_of_shards: 10
     number_of_replicas: 1
 
+  # after updating these settings you will need to re-index for it to take affect.
+  binary_index:
+    number_of_shards: 3
+    number_of_replicas: 2
+
 alerter:
   enabled: true
   webhooks:
@@ -240,10 +245,6 @@ sources:
     description: Files submitted during testing of Azul
     # controls if the recovery module will exclude this source (default false)
     exclude_from_backup: true
-    # settings for OpenSearch indices
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 3
     # Font Awesome icon name to display in web interface.
     icon_class: trash-alt
     # Descriptive fields to group entries in this source.
@@ -272,9 +273,6 @@ sources:
   incidents:
     partition_unit: all
     description: Incident response and samples collected during investigations
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 3
     icon_class: ambulance
     references:
       - description: Task tracking identifier for incident or request
@@ -294,9 +292,6 @@ sources:
   reporting:
     partition_unit: all
     description: Malware reports and blogs from public, partner and commercial sources
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 3
     icon_class: book
     references:
       - description: How widely the report was distributed, eg. public, commercial, partner
@@ -314,9 +309,6 @@ sources:
   samples:
     partition_unit: all
     description: Generic source for miscellaneous or uncategorised samples
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 3
     icon_class: bug
     references:
       - description: Short description of what/why samples collected
@@ -335,9 +327,6 @@ sources:
   tasking:
     partition_unit: all
     description: Malware Analysis tasking and activities
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 3
     icon_class: search
     references:
       - description: Malware analysis task tracking identifier
@@ -354,9 +343,6 @@ sources:
     partition_unit: month
     expire_events_after: 3 months
     description: Recent full take metadata and selected content from virustotal.com
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 30
     icon_class: cloud-download-alt
     references:
       - description: Anonymised id of VirusTotal submitter
@@ -377,9 +363,6 @@ sources:
   watch:
     partition_unit: all
     description: 24/7 Operations Watch Tasking
-    elastic:
-      number_of_replicas: 2
-      number_of_shards: 3
     icon_class: heartbeat
     references:
       - description: Task tracking identifier for samples/activity
