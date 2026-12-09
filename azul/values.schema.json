@@ -1334,6 +1334,9 @@
           "exclude_from_backup": {
             "type": "boolean"
           },
+          "icon_class": {
+            "type": "string"
+          },
           "references": {
             "type": "array",
             "items": {
