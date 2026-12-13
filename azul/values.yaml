@@ -2145,7 +2145,7 @@ images:
     plugin-yara: plugin-yara:20261206T1508-unstable@sha256:84e484c9731c2b33ab3846252948b7fc0d0305c9401b7e26bd2afdc625860816
     plugin-portex: plugin-portex:20261206T1458-unstable@sha256:31fcb807047727f3e12650036b35c63bb709e401a83f5c1b038475927a55e671
     plugin-truncated: plugin-truncated:20261206T1506-unstable@sha256:92fad3bade4bf7b56fc78938fe35afc6ca50b07ee2e86e939a182ed5e62b17cf
-    plugin-certificates: plugin-certificates:20261206T1435-unstable@sha256:2fb4d774561715353ce0df38f3255784e2ff12cdbd10b3a8a641e330106d50e6
+    plugin-certificates: plugin-certificates:20261213T1424-unstable@sha256:8891a6fb23ff81abe2646a5bdf45fa89ae70e4637cfd2575ac4abd949296365b
     plugin-qrcode: plugin-qrcode:20261206T1458-unstable@sha256:286f9c63a5df220b2e408bf604e1ac523c258128816ec794160afb9b5ac00f9b
     smart-string-filter: smart-string-filter:20261213T1352-unstable@sha256:8ffb285ab9f86589544d05e03f84897c2955f648725108ed7759479aedb07763
     plugin-ghidra: plugin-ghidra:20261206T1449-unstable@sha256:ebefece25b40b387e1a80dbad1584d0b01c8ad9c04daa6b1161db9be7a7046ac
