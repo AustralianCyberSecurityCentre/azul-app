@@ -2097,7 +2097,7 @@ images:
     audit-forwarder: audit-forwarder:20261213T1311-unstable@sha256:0af1daabf2abbb82bcd1464622a9b2aef9d32f41356f6ccbde2f37c641e18217
     backup: backup:20261213T1318-unstable@sha256:219e273ba4b7261d51e687b455034a5601b8df58e26de90db65bee0df0614af5
     client: client:20261206T1414-unstable@sha256:4b9745baa5179600c94217f987eb599495c279586a635e1a2068f4d6ded5693c
-    dispatcher: dispatcher:20261212T1353-unstable@sha256:f6fa6c3b544316ecd87a25dfd374cfcab0e31f26795fd945a1507e7e5c181886
+    dispatcher: dispatcher:20261213T1420-unstable@sha256:21218f3e83427a431633d19fca1c05c77c6be670d986b40f84148a14fc9d291e
     docs: docs:20261212T0001-unstable@sha256:99edad6c0fc2ea377cbfe7fa74643c7decee47c444d4383b57b52259eb595a1f
     restapi-server: restapi-server:20261213T1356-unstable@sha256:927d0c5db148c1bdf5fbba609f3ff7786a1455dbf2a92f334c957fbd0c92aa63
     webui: webui:20261213T1404-unstable@sha256:12fd9e3ad7c5b03004c5e2083c03947008e6e6ebd2d1bae24a59dc1ba3a4301e
