@@ -2120,7 +2120,7 @@ images:
     plugin-goinfo: plugin-goinfo:20261213T1430-unstable@sha256:d788d033854f74826d68b948bd69c3ce0dc3baf8b59afa0b4400962bde9ad173
     plugin-image-convert: plugin-image-convert:20261206T1448-unstable@sha256:b000a013530be4f41d3f4dd99ea7cfa97d3389a14336a9788a74ff461314238c
     plugin-index-coincidence: plugin-index-coincidence:20261213T1453-unstable@sha256:44a5052c6512ac13fec46d9ab5589c323f8bae2516318d2ff3b758256945b9ca
-    plugin-js-deobf: plugin-js-deobf:20261206T1515-unstable@sha256:cfcd8184c7fca1f3c9021271de561cdb31e2a0c13e700df5655f0e16b60cd9bc
+    plugin-js-deobf: plugin-js-deobf:20261213T1500-unstable@sha256:0ee1b2bb754832b3a92cb92f6c73b818ec3b4b247d301ea7c00b0763e375c398
     plugin-lief: plugin-lief:20261206T1450-unstable@sha256:eb64ff15ab630b6beccd508dba7103676b2b31f6b8caed4a86f58166b7d2605c
     plugin-lookback: plugin-lookback:20261206T1455-unstable@sha256:f31c0c9bf48a6986324d5f03cea13367bfc24a8da3cad831205ff37e911f6d7e
     plugin-malcarve: plugin-malcarve:20261213T1335-unstable@sha256:6590b18e4e755869856ed73b24414ae3141ed62456e89d4765095be113610b66
