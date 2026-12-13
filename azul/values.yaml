@@ -2094,7 +2094,7 @@ images:
   customRegistry: docker.io/asdazul/
   # images that form part of an azul release
   custom:
-    audit-forwarder: audit-forwarder:20261206T1313-unstable@sha256:9b0f983a0d4844d51883901ca58366dfcf540d209f2b2f4e7c9501e218a06406
+    audit-forwarder: audit-forwarder:20261213T1311-unstable@sha256:0af1daabf2abbb82bcd1464622a9b2aef9d32f41356f6ccbde2f37c641e18217
     backup: backup:20261206T1317-unstable@sha256:4f572a0742881b93b4a98ad717ff2eb4a61c739459dabcbd6c250073ff486549
     client: client:20261206T1414-unstable@sha256:4b9745baa5179600c94217f987eb599495c279586a635e1a2068f4d6ded5693c
     dispatcher: dispatcher:20261212T1353-unstable@sha256:f6fa6c3b544316ecd87a25dfd374cfcab0e31f26795fd945a1507e7e5c181886
