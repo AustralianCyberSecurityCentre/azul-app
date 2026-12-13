@@ -2141,7 +2141,7 @@ images:
     nsrl-lookup-server: nsrl-lookup-server:20261213T1334-unstable@sha256:987bba161cff32afd448391c1bf026e8e2eff993c75d483ef47b8cb8c1e237b6
     plugin-suricata: plugin-suricata:20261206T1506-unstable@sha256:098b276c641be72ef20a9282b73ca726d91ee857796960b1147950f2e0ed7a48
     scaler: scaler:20261213T1348-unstable@sha256:515793f54ec58417203c22586b7d4115b9799035f5a966c89ad15d7a6b8ef8d3
-    plugin-debloat: plugin-debloat:20261206T1432-unstable@sha256:3b545da7727ce4bc527503f0c296644038529978cccdd553766471fbb1a9a2e8
+    plugin-debloat: plugin-debloat:20261213T1558-unstable@sha256:5de6bba0ec94fcda8e2bc81fab1ebd69e130d8600ccf9cb4e1e8d81f09751f18
     plugin-yara: plugin-yara:20261213T1526-unstable@sha256:2a0285d6cf45a959b10b2cab1d155887333baf327c72b0515ad85d984c626e3d
     plugin-portex: plugin-portex:20261206T1458-unstable@sha256:31fcb807047727f3e12650036b35c63bb709e401a83f5c1b038475927a55e671
     plugin-truncated: plugin-truncated:20261213T1527-unstable@sha256:5925fcb4e9929a6a810f28d2252081266c2175efd3da6e2229340127e1255aa9
