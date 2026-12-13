@@ -2142,7 +2142,7 @@ images:
     plugin-suricata: plugin-suricata:20261213T1625-unstable@sha256:d96d49d1fe3277d432ac031539d8dfafbd96b1a324fdb8b65a6ff2a5be82b3f6
     scaler: scaler:20261213T1615-unstable@sha256:3547fa80a85506ec0fe59863c28d78d739e2462ad0960a632dd9d2c0704133c1
     plugin-debloat: plugin-debloat:20261213T1558-unstable@sha256:5de6bba0ec94fcda8e2bc81fab1ebd69e130d8600ccf9cb4e1e8d81f09751f18
-    plugin-yara: plugin-yara:20261213T1526-unstable@sha256:2a0285d6cf45a959b10b2cab1d155887333baf327c72b0515ad85d984c626e3d
+    plugin-yara: plugin-yara:20261213T1626-unstable@sha256:9721a77c719898cad8f0d166c23dfc156e58068cf84d179284bfddfd55da6373
     plugin-portex: plugin-portex:20261213T1618-unstable@sha256:f90129831aa4d42fb7fc11cf398097f963e97cd7c3d843d59e91a44ad04d5550
     plugin-truncated: plugin-truncated:20261213T1617-unstable@sha256:bd5af7c51d3b89ee39b7ac98b45dea48ceeaff2e2ae80b4755ca0c84e224c2cf
     plugin-certificates: plugin-certificates:20261213T1559-unstable@sha256:1133b9d2bb7cb3dfc4da486e8e19321e32aadc27fe74a36f42eaff9090282ac0
