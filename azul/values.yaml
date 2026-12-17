@@ -146,6 +146,8 @@ pluginVPA:
   # Initial: apply recommendations only when pods are created.
   # Auto / Recreate: evict and recreate pods to apply recommendations.
   updateMode: "Off"
+  # Optional: minimum live replicas before the VPA updater may evict a pod (VPA defaults to 2).
+  # minReplicas: 1
   # Resources the VPA is allowed to adjust. CPU is excluded by default because plugin HPAs scale on CPU utilisation
   # and VPA must not control the same metric as an HPA. Add "cpu" here for plugins using the smart scaler.
   controlledResources:

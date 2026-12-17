@@ -2031,6 +2031,11 @@
         "enabled": {
           "type": "boolean"
         },
+        "minReplicas": {
+          "description": "Minimum number of live replicas required before the VPA updater will evict a pod (spec.updatePolicy.minReplicas). Not the HPA minReplicas.",
+          "type": "integer",
+          "minimum": 1
+        },
         "updateMode": {
           "type": "string",
           "enum": ["Off", "Initial", "Recreate", "Auto", "InPlaceOrRecreate"]

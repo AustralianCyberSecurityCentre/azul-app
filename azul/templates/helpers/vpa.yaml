@@ -13,6 +13,9 @@ spec:
     name: {{ .name | required "vpa has no name" }}
   updatePolicy:
     updateMode: {{ .vpa.updateMode | default "Off" | quote }}
+    {{- with .vpa.minReplicas }}
+    minReplicas: {{ . }}
+    {{- end }}
   resourcePolicy:
     containerPolicies:
     - containerName: "*"
