@@ -2098,7 +2098,7 @@ images:
     backup: backup:20261213T1318-unstable@sha256:219e273ba4b7261d51e687b455034a5601b8df58e26de90db65bee0df0614af5
     client: client:20261213T1628-unstable@sha256:ebc5963befaa4296e63d76df87541ec838bd32e22973d3108b2cfc99e4cf6929
     dispatcher: dispatcher:20261217T0211-unstable@sha256:bacd68b507c769a2d4b6003cb2f808ab23b2d0b2da5570c9018c79009c7827d4
-    docs: docs:20261212T0001-unstable@sha256:99edad6c0fc2ea377cbfe7fa74643c7decee47c444d4383b57b52259eb595a1f
+    docs: docs:20261219T0001-unstable@sha256:54beb2a88848d26e042c8a991bcba7fbaef06fd02e4903b03993097c1f9251a9
     restapi-server: restapi-server:20261213T1652-unstable@sha256:a57c893df5924e205149e5cdb7a9fc9e963d26e0eadd9c711b226f58340c0984
     webui: webui:20261218T1518-unstable@sha256:065ce3a820b19a7b3b6b497c15b11599520f04fc20dc05ffd3260e5bcb54ec59
     plugin-alphabets: plugin-alphabets:20261213T1625-unstable@sha256:ec436f05ccfdf77d0e6d2acfbf0ef1e0f5ad631c5b82e5da3fd0f32d320cc5b2
