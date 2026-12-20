@@ -2103,7 +2103,7 @@ images:
     webui: webui:20261220T1406-unstable@sha256:9aaec1ad47d77b303de95d60ca3fca6ecc77b9c9311aca3e47176ce19fabd9f6
     plugin-alphabets: plugin-alphabets:20261220T1428-unstable@sha256:aeb8cd465056b073252afc0651b9167dd2979986ad92727b51bee5e7751f808a
     plugin-android-parser: plugin-android-parser:20261220T1417-unstable@sha256:0cbc262987182ed87cc434462a6d869dd8af761cc7224e0f1eaf167f49b3016d
-    plugin-assemblyline: plugin-assemblyline:20261213T1546-unstable@sha256:f1c73679d4c381226028a34c728c0ac78fa10c59827c462d2715430827052197
+    plugin-assemblyline: plugin-assemblyline:20261220T1429-unstable@sha256:c710e080ed2b0fad362ffaee5af94b4b12f8666b5a644e3a7c7509128735863a
     plugin-build-time-strings: plugin-build-time-strings:20261213T1617-unstable@sha256:6154d809c4436d3a7ddc36f3c4a70e8a58ed4df146b5b9cca2c913ef22595d60
     plugin-mandiant-capa: plugin-mandiant-capa:20261214T0519-unstable@sha256:b94546765f72e20f11c189deaaf7d27554bd5b9704b106c258a1b269f3bea197
     plugin-cape: plugin-cape:20261213T1556-unstable@sha256:35ea4c4a8b3e577cd88c6abb728f385ce67edc24059ffbfd2d4b038b54bc548b
