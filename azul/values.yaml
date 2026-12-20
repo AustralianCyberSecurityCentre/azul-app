@@ -2138,7 +2138,7 @@ images:
     plugin-unbox: plugin-unbox:20261213T1628-unstable@sha256:fb413a3f45fdff24f09ab60295b982b0e68cf6b2e25675928c89772f233a3313
     plugin-virustotal: plugin-virustotal:20261218T1327-unstable@sha256:4c3bb7be3bd416e1e7e3254ae6c54060e649e35e373936830ff07e7219bf40b0
     stats: stats:20261213T1614-unstable@sha256:e36b29c09d428405eb8ebb85b8deaa834a0a9a9c2fc2a6df2453a3159a9523e2
-    nsrl-lookup-server: nsrl-lookup-server:20261220T1340-unstable@sha256:a4f4734781fcd10c3686f9e89c7f4d16872e6bfe4fed304af94f69763a566472
+    nsrl-lookup-server: nsrl-lookup-server:20261220T1346-unstable@sha256:036813ca6a0478b248dbfcdd3cc673094cc6bfcc1fd216232f8675dd9f7c16a2
     plugin-suricata: plugin-suricata:20261213T1625-unstable@sha256:d96d49d1fe3277d432ac031539d8dfafbd96b1a324fdb8b65a6ff2a5be82b3f6
     scaler: scaler:20261213T1615-unstable@sha256:3547fa80a85506ec0fe59863c28d78d739e2462ad0960a632dd9d2c0704133c1
     plugin-debloat: plugin-debloat:20261213T1558-unstable@sha256:5de6bba0ec94fcda8e2bc81fab1ebd69e130d8600ccf9cb4e1e8d81f09751f18
