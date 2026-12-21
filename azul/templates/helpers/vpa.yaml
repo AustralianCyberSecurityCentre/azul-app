@@ -21,6 +21,7 @@ spec:
     - containerName: "*"
       controlledResources:
         {{- toYaml (.vpa.controlledResources | default (list "memory")) | nindent 8 }}
+      controlledValues: {{ .vpa.controlledValues | default "RequestsOnly" | quote }}
       {{- with .vpa.minAllowed }}
       minAllowed:
         {{- toYaml . | nindent 8 }}

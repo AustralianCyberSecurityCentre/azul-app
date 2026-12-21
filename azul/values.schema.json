@@ -2048,6 +2048,11 @@
             "enum": ["cpu", "memory"]
           }
         },
+        "controlledValues": {
+          "description": "RequestsOnly: the VPA adjusts requests and leaves limits as set. RequestsAndLimits: limits and requests are scaled.",
+          "type": "string",
+          "enum": ["RequestsOnly", "RequestsAndLimits"]
+        },
         "minAllowed": {
           "type": "object",
           "additionalProperties": false,
