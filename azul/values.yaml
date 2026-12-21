@@ -143,9 +143,8 @@ pluginHPA:
 pluginVPA:
   enabled: false
   # Off: only produce recommendations (view with `kubectl describe vpa`).
-  # Initial: apply recommendations only when pods are created.
+  # Initial: apply recommendations only when pods are created (avoids evicting pods mid-job).
   # Auto / Recreate: evict and recreate pods to apply recommendations.
-  # Initial avoids evicting pods mid-job. Changes are applied as new pods are created.
   updateMode: "Initial"
   # Optional: minimum live replicas before the VPA updater may evict a pod (VPA defaults to 2).
   # minReplicas: 1
