@@ -1636,6 +1636,9 @@ plugins:
           allow_splitting_and_deletion: "true"
     plugins:
       retrohunt-worker:
+        # Manually size retrohunt
+        vpa:
+          enabled: false
         additionalLabels:
           allow-egress-redis: "true"
         strategy:
@@ -1958,6 +1961,9 @@ plugins:
           limits:
             memory: "6Gi"
             cpu: "1000m"
+        vpa:
+          minAllowed:
+            memory: 4Gi # Low resources previously caused dispatcher 500s
       certificates: {}
       debloat:
         tmp: "7Gi" # Needs lots of tmp to shrink down even large binaries.
@@ -1999,6 +2005,9 @@ plugins:
           limits:
             memory: "4Gi"
             cpu: "1000m"
+        vpa:
+          minAllowed:
+            memory: 2Gi
       ghidra:
         tmp: "1Gi"
         resources:
@@ -2008,6 +2017,9 @@ plugins:
           limits:
             memory: "4Gi"
             cpu: "2"
+        vpa:
+          minAllowed:
+            memory: 2Gi
         volumes:
           - name: ghidra-config-cache
             emptyDir:
@@ -2104,6 +2116,9 @@ plugins:
             memory: "4Gi"
           limits:
             memory: "8Gi"
+        vpa:
+          minAllowed:
+            memory: 2Gi # Input-dependent usage (files up to 4GB).
 
 # Container registry image names
 images:
