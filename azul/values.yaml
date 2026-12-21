@@ -145,20 +145,22 @@ pluginVPA:
   # Off: only produce recommendations (view with `kubectl describe vpa`).
   # Initial: apply recommendations only when pods are created.
   # Auto / Recreate: evict and recreate pods to apply recommendations.
-  updateMode: "Off"
+  # Initial avoids evicting pods mid-job. Changes are applied as new pods are created.
+  updateMode: "Initial"
   # Optional: minimum live replicas before the VPA updater may evict a pod (VPA defaults to 2).
   # minReplicas: 1
   # Resources the VPA is allowed to adjust. CPU is excluded by default because plugin HPAs scale on CPU utilisation
-  # and VPA must not control the same metric as an HPA. Add "cpu" here for plugins using the smart scaler.
+  # and VPA must not control the same metric as an HPA. 
   controlledResources:
     - memory
-  # Optional bounds on the recommendations, e.g.
-  # minAllowed:
-  #   memory: 128Mi
-  # maxAllowed:
-  #   memory: 4Gi
-  minAllowed: {}
-  maxAllowed: {}
+  # RequestsOnly: the VPA right-sizes requests but leaves limits as configured.
+  # RequestsAndLimits: limits and requests are scaled.
+  controlledValues: RequestsOnly
+  # Bounds on the request recommendations. Override per plugin via `vpa:` for heavy plugins.
+  minAllowed:
+    memory: 256Mi
+  maxAllowed:
+    memory: 8Gi
 
 # Default HPA values for plugins using git-sync unless overwritten by individual component.
 pluginSyncHPA:
@@ -2023,6 +2025,11 @@ plugins:
             memory: "4Gi" # (FUTURE: may need to fine tune)
           limits:
             memory: "16Gi" # In testing, a 100MB file required 10Gi to decompile, so increase ceiling for headroom (FUTURE: may need to fine tune based on workloads)
+        vpa:
+          minAllowed:
+            memory: 2Gi # Idle periods shouldn't shrink the reservation below what a typical decompile needs.
+          maxAllowed:
+            memory: 12Gi
       js-deobf: {}
       lief-elf:
         image: plugin-lief
