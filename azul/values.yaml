@@ -2168,7 +2168,7 @@ images:
     plugin-lookback: plugin-lookback:20261227T1504-unstable@sha256:3b26e758528f8a8a052caa4441c2d0ba1a7e202d295c5d1d3da24dbfede4b4bf
     plugin-malcarve: plugin-malcarve:20261227T1355-unstable@sha256:f0d99fcb38c57768d60128e2c002f9bc882af4f9d161365dbaff5e0d9e5093fb
     plugin-netinfo: plugin-netinfo:20261220T1517-unstable@sha256:401fe7b57ba1b0dea9de3848ac94f48c5724d5b04ba0e53f41d8f0c02e9dbf08
-    plugin-nsrl: plugin-nsrl:20261227T1443-unstable@sha256:c778daae981bb60028595f065bb2e2d1854e4e0576a8566b2752d96d2273b608
+    plugin-nsrl: plugin-nsrl:20261227T1518-unstable@sha256:e058fde152139f82f651a53c78922c803ce5dc526ed652fcc23b2fc267939054
     plugin-office: plugin-office:20261220T1621-unstable@sha256:032c946b9dc0af4e250f6e0b5d4b1a46ef2cf51e0b553a3df132aa447104546a
     plugin-pdftools: plugin-pdftools:20261220T1600-unstable@sha256:15fbfbfe45093fa070f3b511356b9ea2f20cfa1897a3d55b06e4b2b15a47566f
     plugin-python: plugin-python:20261220T1513-unstable@sha256:990c3f986146237b6d5cb84f6f648b10f681788dfbe5bdff83ee718184bb077a
