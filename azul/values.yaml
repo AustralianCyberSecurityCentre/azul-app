@@ -2148,7 +2148,7 @@ images:
     plugin-android-parser: plugin-android-parser:20261227T1436-unstable@sha256:859dd4d7c8e6ac95f5e4e3de88d53b8fb4a33334c55a6bfcbb5dd901840b2ae4
     plugin-assemblyline: plugin-assemblyline:20261227T1435-unstable@sha256:d1c9febb8e1f203472d264efb5675761424fc8d4d2b95f98c134aa25bb4d95b2
     plugin-build-time-strings: plugin-build-time-strings:20261227T1439-unstable@sha256:c0a8e3807a3564ba2ebcd73a324df0435f24c83d857bb8ff85a646bff02466ad
-    plugin-mandiant-capa: plugin-mandiant-capa:20261220T1506-unstable@sha256:fa31f771347410977aefc110f9ae510859a174d2b25778091918090ff2d32503
+    plugin-mandiant-capa: plugin-mandiant-capa:20261227T1522-unstable@sha256:6c0506e93b698a9059cbc2f91f810107023317847564739fbd4679312f52c3a4
     plugin-cape: plugin-cape:20261220T1435-unstable@sha256:69e88b3a643d7f609ed5068b8901500f1372ea8e73df271601aeff75f325d568
     plugin-de4dot: plugin-de4dot:20261227T1444-unstable@sha256:75989d0f3eb062e6dfd5d42f979cdd5adb31f8867bcbdb0a32f5e6b332371ced
     plugin-dotnet-decompiler: plugin-dotnet-decompiler:20261227T1446-unstable@sha256:17a9b3d32463121b916950de38fba7d3cf3d34e3868ef13c3bff3ce83d74a03e
