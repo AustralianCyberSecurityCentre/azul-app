@@ -2182,7 +2182,7 @@ images:
     plugin-virustotal: plugin-virustotal:20261227T1456-unstable@sha256:f17a04956fe3819b682995dffdf8dec7b9969db0cd40036ed1976e7447820a54
     stats: stats:20261227T1449-unstable@sha256:8f26b33fe0f36e5e46b426bc59e76fb48fa5b70d9cce2f0a0f40397b580bae91
     nsrl-lookup-server: nsrl-lookup-server:20261227T1354-unstable@sha256:16f21f737244df4a56cb23482195117b0b2d60cb33e32b54ca8c5575276291ca
-    plugin-suricata: plugin-suricata:20261227T1549-unstable@sha256:1c74f5979e261781b8fd4cf24d98c0a3b557a936a2b2a7a973150e5c8a4f3de6
+    plugin-suricata: plugin-suricata:20261227T1723-unstable@sha256:ed8f92f15ad65f5f88ae14d42ddec3a9b1ba67f5cee2bc50b33b6bfbecc00735
     scaler: scaler:20261227T1401-unstable@sha256:2b8541c37e1c16f697396a4f63e824b25a5968b2ec65677fb9106ac9cd516c26
     plugin-debloat: plugin-debloat:20261227T1602-unstable@sha256:9ec4660984f0ad1ec356ecb380852e8fd85307e183657cbe336b58e2766a1b20
     plugin-yara: plugin-yara:20261227T1706-unstable@sha256:8ad68d5f0e7f6ea1c0066ebdde8d34db65b153504259addcdf2966c011c6d7c6
