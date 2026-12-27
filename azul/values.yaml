@@ -2190,7 +2190,7 @@ images:
     plugin-truncated: plugin-truncated:20261220T1517-unstable@sha256:1d2be1eb74aa145f17e28f54974d54f8e3681ecc0cc188973738e297e18deb2f
     plugin-certificates: plugin-certificates:20261220T1437-unstable@sha256:81f6194771b3ff521eb9cdf62560e8a6aef0107315f4bbdc1651259edddf1b3f
     plugin-qrcode: plugin-qrcode:20261220T1508-unstable@sha256:156de3e8e08cfd58378669c7b8e6743de0426da5da72710c22f31025341146d9
-    smart-string-filter: smart-string-filter:20261220T1405-unstable@sha256:2fefd3c43f8660be8255ed24dd3b10c2ff59bac157bb4fc14724ce598fb26250
+    smart-string-filter: smart-string-filter:20261227T1354-unstable@sha256:2ae10f03efc740d23240fdc529c9ca7eaf7422e587ffe5326b1062433ca7ee40
     plugin-ghidra: plugin-ghidra:20261220T1455-unstable@sha256:b33b7c7b7777fae2f1553fbc2dc0fdfadad4dbd1d6b237b78b2778327f5b2fd7
     plugin-rust-binary-analysis: plugin-rust-binary-analysis:20261202T0203-dev@sha256:e9dac1e530260237f585352c0cf5111dfa9f7ec5b0fa6c795832b1d55d8d7a62
     plugin-report-feeds: plugin-report-feeds:20261220T1511-unstable@sha256:4cb93b015b12efc52351c4896e7f55e9aa97b0e6dc4b7d6c446eaae0f8042ad8
