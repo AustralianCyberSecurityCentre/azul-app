@@ -2187,7 +2187,7 @@ images:
     plugin-debloat: plugin-debloat:20261227T1444-unstable@sha256:4dff2a4185981203968fb1a23025186ad9b7c1652a2a2a595ed82261d005f604
     plugin-yara: plugin-yara:20261220T1519-unstable@sha256:7cee58e463f555ab3a769831647063a3f1c7913b319b26c3ceed32bf3dea881c
     plugin-portex: plugin-portex:20261220T1511-unstable@sha256:f5915b1f95c382e96c87f9ca7d4e7985c67b96c63ce7d246f30e0e337228b1e9
-    plugin-truncated: plugin-truncated:20261220T1517-unstable@sha256:1d2be1eb74aa145f17e28f54974d54f8e3681ecc0cc188973738e297e18deb2f
+    plugin-truncated: plugin-truncated:20261227T1536-unstable@sha256:fbeb495f865f07d71b9e477caaa1f30531063cd08231b0e50e4c36b0ffdb62fd
     plugin-certificates: plugin-certificates:20261227T1444-unstable@sha256:f7f0fbd9248dd94d80841b1c9e439eb79b127b12e1f33a28e26ecc775e9a7900
     plugin-qrcode: plugin-qrcode:20261227T1524-unstable@sha256:74b74716df1a2fe315d8c9033c0d50cc6f44265cd92cb9a6fa73eb61057c9541
     smart-string-filter: smart-string-filter:20261227T1354-unstable@sha256:2ae10f03efc740d23240fdc529c9ca7eaf7422e587ffe5326b1062433ca7ee40
