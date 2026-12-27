@@ -2171,7 +2171,7 @@ images:
     plugin-nsrl: plugin-nsrl:20261227T1658-unstable@sha256:1ba59596f8127291303f6caa21b8cbb4b64d339a34765efbecf2fdb50592c704
     plugin-office: plugin-office:20261227T1657-unstable@sha256:59ceec84943136b92fe1cddf2afea651cbe9890375446ea577f91622b1c2268a
     plugin-pdftools: plugin-pdftools:20261227T1654-unstable@sha256:e962713a77c288a39332877091878fc640ccfc4f188de39c049a625b983dbbb3
-    plugin-python: plugin-python:20261227T1526-unstable@sha256:d081e48545a0027a726988c8a950b2b052bc6111b4ad71d24bc94253351176f8
+    plugin-python: plugin-python:20261227T1706-unstable@sha256:2820849c2c19eaa1d79143a64f93c109fd0d7c1c4d6b4c44dc20a39d0d5b5434
     plugin-repeated-bytes: plugin-repeated-bytes:20261227T1654-unstable@sha256:7cf245f544d2f2eac0231480266f857f0b1f6aa417b94090fb3ad760d71c3e2b
     plugin-retrohunt: plugin-retrohunt:20261227T1643-unstable@sha256:065b7058a553e82918831c44ba562e24055bb42a854f3f71b3631f302566b36e
     plugin-richid: plugin-richid:20261227T1701-unstable@sha256:51858205495a87c131f6bf2726f5dd838aaf2d9b10172fdf92909b19c41be121
