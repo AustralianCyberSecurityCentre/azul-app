@@ -2157,7 +2157,7 @@ images:
     plugin-entropy: plugin-entropy:20261220T1428-unstable@sha256:61d54a6d01bde6ec513f7348a78f045edb827b29e4bc3009baa71d17945a3ce8
     plugin-entrypointcheck: plugin-entrypointcheck:20261227T1450-unstable@sha256:314136f424b7d3c500335d75547dab4244e6c606445ec8831b70a7c355a883e6
     plugin-exiftool: plugin-exiftool:20261227T1451-unstable@sha256:5f07e1d1b68906d495f26c1728a574c3574a75cff5d5b73c2d1de7387eb33653
-    plugin-export-hashes: plugin-export-hashes:20261220T1453-unstable@sha256:600724a9d7661c5f7d48938c4458a363e697b8670ce798400cbcd9b7f4c28606
+    plugin-export-hashes: plugin-export-hashes:20261227T1453-unstable@sha256:fe8b9b3ec89fa91aa868172f15ec66a961cc007e96fb2f27fa75c187f7977c78
     plugin-maco: plugin-maco:20261220T1506-unstable@sha256:ea3cc8d632dfad86f5045a688bba09e6c97e8dff1e1fe659fbdea28643e7c758
     plugin-floss: plugin-floss:20261220T1456-unstable@sha256:b9e9079bfd3e81ff7c1a71a1ca336e41f23ca2e76ab0d55ea07fa1c075cd591c
     plugin-goinfo: plugin-goinfo:20261225T1418-unstable@sha256:facb3bc1945081325c450233f964b72c120b8a5825da41cbb53329ba71d449f2
