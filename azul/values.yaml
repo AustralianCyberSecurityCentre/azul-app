@@ -2144,7 +2144,7 @@ images:
     docs: docs:20261226T0001-unstable@sha256:37294297e909689f2d5e6ddd08fd4290e4ddd0f4cea46308082720106ccf89f8
     restapi-server: restapi-server:20261227T1349-unstable@sha256:dd20f840a5ca42af791f83b5226656ceb5cb965755031c5a14a2f9a396a4295b
     webui: webui:20261227T1400-unstable@sha256:16249dd03dbc74d9de71b90c78d19b5091a79c3c13371598f487ea00ef24a2dd
-    plugin-alphabets: plugin-alphabets:20261220T1532-unstable@sha256:a12966ed851165ce054938bf658d7bb6efeb0d5751ab13359e562b3b7abcb3ff
+    plugin-alphabets: plugin-alphabets:20261227T1415-unstable@sha256:0666e7da28d913a8cb9c36e6e66e76133db6a19b2f35d432f49fb312789dfc07
     plugin-android-parser: plugin-android-parser:20261220T1417-unstable@sha256:0cbc262987182ed87cc434462a6d869dd8af761cc7224e0f1eaf167f49b3016d
     plugin-assemblyline: plugin-assemblyline:20261220T1542-unstable@sha256:62450c460c21f4c7b96869787b94af81bfa505a1a92f7c748c8186ffe8b55c88
     plugin-build-time-strings: plugin-build-time-strings:20261220T1436-unstable@sha256:2cf38c6ab8c7e131f419c561cea471eca189a41add6dfae6b970d94d1614497c
